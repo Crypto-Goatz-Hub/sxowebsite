@@ -15,9 +15,10 @@ export async function GET(request: Request) {
   const symbol = url.searchParams.get("symbol");
   const limit = parseInt(url.searchParams.get("limit") || "50", 10);
 
+  // Use the service-role key on the server so we bypass RLS when needed
   const supabase = createClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
-    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+    process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 
   try {
